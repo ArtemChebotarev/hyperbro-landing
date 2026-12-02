@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+App Store "Search Results" creative asset (iOS 27+), 3840x2560 (3:2; 1920x1280 is the same layout at half size).
+Apple's safe area: 2168x1030, centred (x 836-3004, y 765-1795) — the most any device crops to.
+iPhone search results show the whole 3:2 card (Apple's own examples fill it edge to edge), so the
+layout uses the full canvas like those examples; the phone runs off the bottom edge on purpose.
+Check other devices with the Preview button in App Store Connect.
+App Store rules for this asset: no URLs, no prices or "free", no alpha channel.
+Render from the repo root (headless Chrome, paths are relative to this file):
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
+    --hide-scrollbars --force-device-scale-factor=1 --window-size=3840,2560 \
+    --allow-file-access-from-files --screenshot=app-store-search.png "file://$PWD/design/app-store-search.html"
+Headless Chrome writes the PNG without an alpha channel, which the App Store requires; confirm with
+  sips -g hasAlpha app-store-search.png
+Add ?safe to the URL to see the safe area outlined.
+-->
+<html><head><meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 3840px; height: 2560px; overflow: hidden; background: #0E0F11; }
+  body { position: relative; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .safe-area { position: absolute; left: 836px; top: 765px; width: 2168px; height: 1030px; }
+  .glow {
+    position: absolute; left: 2980px; top: 1400px; width: 2800px; height: 2800px; transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(205,255,87,.20) 0%, rgba(205,255,87,.14) 35%, rgba(205,255,87,.08) 55%, rgba(205,255,87,.03) 75%, rgba(205,255,87,0) 100%);
+    filter: blur(90px);
+  }
+  .text { position: absolute; left: 260px; top: 0; width: 2000px; height: 2560px;
+          display: flex; flex-direction: column; justify-content: center; }
+  .logo { height: 150px; width: auto; display: block; align-self: flex-start; }
+  h1 { margin: 110px 0 0; color: #F5F5F4; font-size: 250px; line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; }
+  h1 span { display: block; color: #CDFF57; }
+  p { margin: 90px 0 0; color: #C9CDD2; font-size: 96px; line-height: 1.35; }
+  .phone { position: absolute; left: 2330px; top: 470px; width: 1300px; height: auto; }
+  body.safe .safe-area { outline: 4px dashed #ff3b30; z-index: 1; }
+</style></head>
+<body>
+  <div class="glow"></div>
+  <div class="text">
+    <img class="logo" src="../images/hyperbro-wordmark.svg" alt="">
+    <h1>Know exactly<br>what to lift <span>next week</span></h1>
+    <p>Pick your weights once.<br>Hyperbro takes it from there.</p>
+  </div>
+  <img class="phone" src="../images/01-hero-phone.webp" alt="">
+  <div class="safe-area"></div>
+  <script>if (location.search.includes('safe')) document.body.classList.add('safe');</script>
+</body></html>
